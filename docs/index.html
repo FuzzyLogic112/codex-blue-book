@@ -1,0 +1,2156 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Codex 蓝皮书：从安装到实战的全链路使用指南</title>
+  <meta name="description" content="写给开发者和 AI 工具重度用户的 OpenAI Codex CLI、IDE、云端与自动化非官方中文指南。">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Codex 蓝皮书：从安装到实战的全链路使用指南">
+  <meta property="og:description" content="写给开发者和 AI 工具重度用户的 OpenAI Codex CLI、IDE、云端与自动化非官方中文指南。">
+  <meta name="theme-color" content="#1f6feb">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/site.css">
+  <script defer src="assets/site.js"></script>
+</head>
+<body>
+  <div class="progress" aria-hidden="true"><span></span></div>
+
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="返回顶部">
+      <span class="brand-mark">C</span>
+      <span>Codex 蓝皮书</span>
+    </a>
+    <nav class="topnav" aria-label="主导航">
+      <a href="#online-book">在线阅读</a>
+      <a href="#toc">目录</a>
+      <a class="cta" href="https://github.com/FuzzyLogic112/codex-blue-book/blob/main/Codex%E8%93%9D%E7%9A%AE%E4%B9%A6.md" target="_blank" rel="noopener">Markdown 原稿</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow">非官方开源指南 · 持续更新版</p>
+        <h1 id="hero-title">Codex 蓝皮书</h1>
+        <p class="hero-lede">从安装、配置、核心能力到实战案例，系统梳理 Codex CLI、AGENTS.md、沙箱与审批、Skills、MCP、云端任务与自动化的完整用法。</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#online-book">开始阅读</a>
+          <a class="button button-secondary" href="https://github.com/FuzzyLogic112/codex-blue-book" target="_blank" rel="noopener">在 GitHub 上查看</a>
+        </div>
+      </div>
+      <aside class="hero-panel" aria-label="版本信息">
+          <div><span class="panel-label">版本</span><strong>v0.1.0</strong></div>
+          <div><span class="panel-label">最后校验</span><strong>2026-09-03</strong></div>
+          <div><span class="panel-label">内容范围</span><strong>认知 · 安装 · 核心能力 · 工作流 · 实战</strong></div>
+      </aside>
+    </section>
+
+    <section class="book-shell" id="online-book">
+      <details class="toc-panel" id="toc" open>
+        <summary class="toc-heading">目录</summary>
+        <nav class="toc-list" aria-label="文章目录">
+<a class="toc-link toc-link--sub" href="#阅读入口">阅读入口</a>
+<a class="toc-link" href="#0-使用说明">0. 使用说明</a>
+<a class="toc-link toc-link--sub" href="#01-重要声明">0.1 重要声明</a>
+<a class="toc-link toc-link--sub" href="#02-这份指南适合谁">0.2 这份指南适合谁</a>
+<a class="toc-link toc-link--sub" href="#03-阅读路线">0.3 阅读路线</a>
+<a class="toc-link" href="#第一篇先搞懂-codex-是什么">第一篇：先搞懂 Codex 是什么</a>
+<a class="toc-link toc-link--sub" href="#11-四个入口别搞混">1.1 四个入口，别搞混</a>
+<a class="toc-link toc-link--sub" href="#12-心智模型代理循环">1.2 心智模型：代理循环</a>
+<a class="toc-link toc-link--sub" href="#13-codex-和-cursor-copilot-有什么不同">1.3 Codex 和 Cursor / Copilot 有什么不同</a>
+<a class="toc-link toc-link--sub" href="#14-codex-和-claude-code-的对照">1.4 Codex 和 Claude Code 的对照</a>
+<a class="toc-link toc-link--sub" href="#15-上下文窗口唯一真正稀缺的资源">1.5 上下文窗口：唯一真正稀缺的资源</a>
+<a class="toc-link" href="#第二篇安装配置与环境准备">第二篇：安装、配置与环境准备</a>
+<a class="toc-link toc-link--sub" href="#21-系统要求">2.1 系统要求</a>
+<a class="toc-link toc-link--sub" href="#22-安装">2.2 安装</a>
+<a class="toc-link toc-link--sub" href="#23-登录">2.3 登录</a>
+<a class="toc-link toc-link--sub" href="#24-第一次会话">2.4 第一次会话</a>
+<a class="toc-link toc-link--sub" href="#25-沙箱与审批最该先搞懂的一件事">2.5 沙箱与审批：最该先搞懂的一件事</a>
+<a class="toc-link toc-link--sub" href="#26-命令速查">2.6 命令速查</a>
+<a class="toc-link toc-link--sub" href="#27-推理投入档位">2.7 推理投入档位</a>
+<a class="toc-link toc-link--sub" href="#28-配置文件在哪">2.8 配置文件在哪</a>
+<a class="toc-link" href="#第三篇核心能力详解">第三篇：核心能力详解</a>
+<a class="toc-link toc-link--sub" href="#31-agentsmd项目指令">3.1 AGENTS.md：项目指令</a>
+<a class="toc-link toc-link--sub" href="#32-配置分层与-profile">3.2 配置分层与 Profile</a>
+<a class="toc-link toc-link--sub" href="#33-沙箱的细节">3.3 沙箱的细节</a>
+<a class="toc-link toc-link--sub" href="#34-skills把重复流程变成一条斜杠命令">3.4 Skills：把重复流程变成一条斜杠命令</a>
+<a class="toc-link toc-link--sub" href="#35-plan-模式与长任务">3.5 Plan 模式与长任务</a>
+<a class="toc-link toc-link--sub" href="#36-mcp把外部系统接进来">3.6 MCP：把外部系统接进来</a>
+<a class="toc-link toc-link--sub" href="#37-hooks确定性的自动化">3.7 Hooks：确定性的自动化</a>
+<a class="toc-link toc-link--sub" href="#38-会话管理">3.8 会话管理</a>
+<a class="toc-link toc-link--sub" href="#39-云端与自动化">3.9 云端与自动化</a>
+<a class="toc-link toc-link--sub" href="#310-日志与排查">3.10 日志与排查</a>
+<a class="toc-link" href="#第四篇标准工作流">第四篇：标准工作流</a>
+<a class="toc-link toc-link--sub" href="#41-从需求到交付的五步链路">4.1 从需求到交付的五步链路</a>
+<a class="toc-link toc-link--sub" href="#42-提示词模板库">4.2 提示词模板库</a>
+<a class="toc-link toc-link--sub" href="#43-反模式清单">4.3 反模式清单</a>
+<a class="toc-link toc-link--sub" href="#44-一条实用的自检">4.4 一条实用的自检</a>
+<a class="toc-link" href="#第五篇实战案例库">第五篇：实战案例库</a>
+<a class="toc-link toc-link--sub" href="#案例一三十分钟读懂一个陌生仓库">案例一：三十分钟读懂一个陌生仓库</a>
+<a class="toc-link toc-link--sub" href="#案例二给一个脚本加上生产级的健壮性">案例二：给一个脚本加上生产级的健壮性</a>
+<a class="toc-link toc-link--sub" href="#案例三把-codex-接进-ci">案例三：把 Codex 接进 CI</a>
+<a class="toc-link toc-link--sub" href="#案例四用-profile-管理多套工作姿态">案例四：用 Profile 管理多套工作姿态</a>
+<a class="toc-link toc-link--sub" href="#案例五写一个属于你的-skill">案例五：写一个属于你的 Skill</a>
+<a class="toc-link" href="#附录">附录</a>
+<a class="toc-link toc-link--sub" href="#附录-a速查表">附录 A：速查表</a>
+<a class="toc-link toc-link--sub" href="#附录-b从-claude-code-迁过来">附录 B：从 Claude Code 迁过来</a>
+<a class="toc-link toc-link--sub" href="#附录-c常见问题">附录 C：常见问题</a>
+<a class="toc-link toc-link--sub" href="#结语">结语</a>
+        </nav>
+      </details>
+
+      <article class="book-content">
+<h1 id="codex-蓝皮书从安装到实战的全链路使用指南">Codex 蓝皮书：从安装到实战的全链路使用指南</h1>
+<blockquote>
+<p>非官方开源指南 · 持续更新版<br>
+写给开发者、独立开发者和 AI 工具重度用户的 OpenAI Codex 使用手册。</p>
+</blockquote>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>版本</th>
+<th>最后校验</th>
+<th>资料性质</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>v0.1.0</td>
+<td>2026-09-03</td>
+<td>非官方指南，不代表 OpenAI 官方文档或产品承诺</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p>本书的事实基础主要来自 <a href="https://github.com/openai/codex">openai/codex</a> 仓库在 2026-09-03 的源码——命令定义、配置字段、沙箱与审批模式、斜杠命令及其官方描述，都是从实现里直接读出来的，而不是凭记忆写的。</p>
+<p>Codex 迭代很快，安装方式、模型名称、额度、入口位置和命令参数都可能变化。涉及具体功能和价格时，请以 <a href="https://developers.openai.com/codex">Codex 官方文档</a>、<code>codex --help</code> 和你账号实际显示为准。</p>
+</blockquote>
+<h2 id="阅读入口">阅读入口</h2>
+<ul>
+<li><a href="https://fuzzylogic112.github.io/codex-blue-book/">在线阅读</a>（本书网页版）</li>
+<li><a href="https://github.com/FuzzyLogic112/codex-blue-book/blob/main/Codex%E8%93%9D%E7%9A%AE%E4%B9%A6.md">Markdown 原稿</a></li>
+<li><a href="https://developers.openai.com/codex">Codex 官方文档</a> · <a href="https://github.com/openai/codex">openai/codex 源码</a></li>
+</ul>
+<hr />
+<h1 id="0-使用说明">0. 使用说明</h1>
+<h2 id="01-重要声明">0.1 重要声明</h2>
+<ul>
+<li>本资料为非官方指南，不代表 OpenAI 官方文档。</li>
+<li>所有功能以官方文档和你本地的 Codex 实际版本为准。</li>
+<li>书中的命令、配置键名、枚举值都标注了来源，建议边读边用 <code>codex --help</code> 和 <code>/status</code> 在自己的终端里验证一遍。</li>
+<li>Codex 是滚动发布的。遇到命令不存在，第一反应先 <code>codex update</code>。</li>
+</ul>
+<h2 id="02-这份指南适合谁">0.2 这份指南适合谁</h2>
+<ul>
+<li>完全没用过 Codex，但想系统上手的人。</li>
+<li>会写代码，但不知道怎么把编码代理接进真实项目的人。</li>
+<li>已经用过 Cursor、Copilot、Claude Code，想搞清楚 Codex 工作流差异的人。</li>
+<li>想把 Codex 接进 CI/CD、做自动化的人。</li>
+<li>需要在受控沙箱里跑 AI 代理、对权限边界有要求的团队。</li>
+</ul>
+<p>不适合：想找"一句提示词生成完整 SaaS"的银弹的人。本书讲的是把 AI 当成一个需要交接上下文、需要验收、需要留下工程规范的协作者。</p>
+<h2 id="03-阅读路线">0.3 阅读路线</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>你的情况</th>
+<th>建议路线</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>从零开始</td>
+<td>第一篇 → 第二篇 → 第四篇 → 挑一个第五篇的案例做完</td>
+</tr>
+<tr>
+<td>已经装好了，想用得更顺</td>
+<td>第三篇（重点看 3.1 AGENTS.md、3.3 沙箱与审批）→ 第四篇</td>
+</tr>
+<tr>
+<td>想做团队规范</td>
+<td>3.1 AGENTS.md → 3.2 配置分层 → 3.3 沙箱与审批 → 3.7 Hooks</td>
+</tr>
+<tr>
+<td>想接外部系统</td>
+<td>3.6 MCP → 3.9 云端与自动化</td>
+</tr>
+<tr>
+<td>从 Claude Code 迁过来</td>
+<td>1.4 对照表 → 3.1 AGENTS.md → <code>/import</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>一句话建议</strong>：先花 30 分钟把第二篇跑通，再回来读第三篇。没有跑过一次真实会话，第三篇的所有概念都会显得抽象。</p>
+<hr />
+<h1 id="第一篇先搞懂-codex-是什么">第一篇：先搞懂 Codex 是什么</h1>
+<h2 id="11-四个入口别搞混">1.1 四个入口，别搞混</h2>
+<p>"Codex"是一个产品家族的名字。你实际接触到的是四个形态，能力和场景差别很大。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>入口</th>
+<th>是什么</th>
+<th>跑在哪</th>
+<th>典型场景</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Codex CLI</strong></td>
+<td>跑在你终端里的编码代理</td>
+<td>你的机器</td>
+<td>改代码、修 Bug、重构、跑测试</td>
+</tr>
+<tr>
+<td><strong>IDE 扩展</strong></td>
+<td>VS Code / Cursor / Windsurf 里的 Codex</td>
+<td>你的机器</td>
+<td>带着编辑器选区和打开的文件上下文干活</td>
+</tr>
+<tr>
+<td><strong>Codex 桌面应用</strong></td>
+<td>图形界面版，<code>codex app</code> 启动</td>
+<td>你的机器</td>
+<td>不想待在终端里的时候</td>
+</tr>
+<tr>
+<td><strong>Codex Web（云端）</strong></td>
+<td>chatgpt.com/codex 上的云端代理</td>
+<td>OpenAI 的容器</td>
+<td>派任务出去、并行跑多个、手机上看进度</td>
+</tr>
+</tbody>
+</table></div>
+<p>本书的重心是 <strong>Codex CLI</strong>，因为它是四者中门槛最陡、能力最全、也最容易用错的一个。云端部分见 3.9。</p>
+<p>四者共享同一套账号和额度：用 ChatGPT 账号登录，Plus / Pro / Business / Edu / Enterprise 计划都包含 Codex 用量；也可以用 API key，但需要额外配置。</p>
+<h2 id="12-心智模型代理循环">1.2 心智模型：代理循环</h2>
+<p>Codex CLI 不是补全工具，也不是聊天框。它的工作方式是<strong>代理循环</strong>：</p>
+<pre><code>你给一个目标
+  → 它自己决定读哪些文件、跑什么命令
+  → 观察结果
+  → 决定下一步
+  → …直到任务完成，或者需要你拍板
+</code></pre>
+<p>这带来两个直接后果，也是理解后面所有章节的前提：</p>
+<ol>
+<li><strong>你不需要手动喂上下文。</strong> 不用把文件粘进对话框。说"这个项目的鉴权逻辑在哪"，它会自己去搜。</li>
+<li><strong>你必须管权限。</strong> 因为它真的会执行 <code>rm</code>、<code>git push</code>、<code>npm install</code>。这就是 Codex 把<strong>沙箱</strong>和<strong>审批策略</strong>做成两个独立正交维度的原因（见 3.3）——这是 Codex 相比同类工具最有工程感的设计。</li>
+</ol>
+<h2 id="13-codex-和-cursor-copilot-有什么不同">1.3 Codex 和 Cursor / Copilot 有什么不同</h2>
+<p>核心差异不在模型，而在<strong>交互形态</strong>。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>维度</th>
+<th>补全型（Copilot 等）</th>
+<th>编辑器内聊天（Cursor 等）</th>
+<th>Codex CLI</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>主要单位</td>
+<td>一行 / 一个函数</td>
+<td>一个文件 / 几个选区</td>
+<td>一个任务</td>
+</tr>
+<tr>
+<td>谁决定读哪些文件</td>
+<td>你（靠打开的标签页）</td>
+<td>你（靠 @ 引用）</td>
+<td>它自己（搜索 + 读取）</td>
+</tr>
+<tr>
+<td>能不能执行命令</td>
+<td>不能</td>
+<td>有限</td>
+<td>能，且在沙箱里</td>
+</tr>
+<tr>
+<td>权限模型</td>
+<td>无</td>
+<td>粗粒度</td>
+<td>沙箱 × 审批策略，两个维度</td>
+</tr>
+<tr>
+<td>会话终点</td>
+<td>你接受补全</td>
+<td>你复制粘贴</td>
+<td>它跑完验证，交付可 review 的 diff</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="14-codex-和-claude-code-的对照">1.4 Codex 和 Claude Code 的对照</h2>
+<p>两者形态最接近，很多人会同时用。这张对照表能省掉不少迷惑：</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>概念</th>
+<th>Codex</th>
+<th>Claude Code</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>项目指令文件</td>
+<td><code>AGENTS.md</code></td>
+<td><code>CLAUDE.md</code></td>
+</tr>
+<tr>
+<td>本地私有覆盖</td>
+<td><code>AGENTS.override.md</code></td>
+<td><code>CLAUDE.local.md</code></td>
+</tr>
+<tr>
+<td>配置文件</td>
+<td><code>~/.codex/config.toml</code>（TOML）</td>
+<td><code>~/.claude/settings.json</code>（JSON）</td>
+</tr>
+<tr>
+<td>生成项目指令</td>
+<td><code>/init</code></td>
+<td><code>/init</code></td>
+</tr>
+<tr>
+<td>压缩上下文</td>
+<td><code>/compact</code></td>
+<td><code>/compact</code></td>
+</tr>
+<tr>
+<td>技能</td>
+<td>Skills（<code>SKILL.md</code>）</td>
+<td>Skills（<code>SKILL.md</code>）</td>
+</tr>
+<tr>
+<td>外部系统</td>
+<td>MCP</td>
+<td>MCP</td>
+</tr>
+<tr>
+<td>权限</td>
+<td>沙箱模式 × 审批策略（正交两维）</td>
+<td>权限模式（单一维度）</td>
+</tr>
+<tr>
+<td>非交互执行</td>
+<td><code>codex exec</code></td>
+<td><code>claude -p</code></td>
+</tr>
+<tr>
+<td>代码审查</td>
+<td><code>codex review</code> / <code>/review</code></td>
+<td><code>/code-review</code></td>
+</tr>
+<tr>
+<td>从对方迁移</td>
+<td><code>/import</code>（从 Claude Code 导入）</td>
+<td><code>/import</code></td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p>Codex 内置了 <code>/import</code> 命令，官方描述是 "import setup, this project, and recent chats from Claude Code"。从 Claude Code 迁过来的话，这是第一条该敲的命令。</p>
+</blockquote>
+<h2 id="15-上下文窗口唯一真正稀缺的资源">1.5 上下文窗口：唯一真正稀缺的资源</h2>
+<p>会话里的一切都占地方：系统指令、AGENTS.md、工具定义、你的每一句话、它读过的每个文件、每条命令的输出。</p>
+<p>窗口快满时会触发<strong>自动压缩</strong>——早期对话被摘要，腾出空间继续。压缩是有损的。Codex 把这件事做成了可配置项：</p>
+<ul>
+<li><code>model_context_window</code> — 显式声明上下文窗口大小（token）</li>
+<li><code>model_auto_compact_token_limit</code> — 触发自动压缩的用量阈值</li>
+<li><code>model_auto_compact_token_limit_scope</code> — 阈值算全量上下文，还是只算当前压缩窗口里携带前缀之后的部分</li>
+</ul>
+<p>三条实操纪律：</p>
+<ol>
+<li><strong>一个会话干一件事。</strong> 做完就 <code>/new</code> 或 <code>/clear</code>，别在一个会话里从改 Bug 一路聊到重构架构。</li>
+<li><strong>别让它读不需要读的东西。</strong> "把整个 <code>logs/</code> 目录读一遍"是在烧上下文，正确做法是让它 grep。</li>
+<li><strong>重要约定写进 AGENTS.md，不要只在对话里说。</strong> 压缩之后，只在对话里说过的话不保证还在。</li>
+</ol>
+<p>用 <code>/status</code> 可以随时查看当前会话配置和 token 用量。</p>
+<hr />
+<h1 id="第二篇安装配置与环境准备">第二篇：安装、配置与环境准备</h1>
+<h2 id="21-系统要求">2.1 系统要求</h2>
+<p>来自 <code>docs/install.md</code>：</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>项</th>
+<th>要求</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>操作系统</td>
+<td>macOS 12+、Ubuntu 20.04+ / Debian 10+，或 Windows 11 <strong>通过 WSL2</strong></td>
+</tr>
+<tr>
+<td>Git（可选但推荐）</td>
+<td>2.23+，内置的 PR 辅助功能需要</td>
+</tr>
+<tr>
+<td>内存</td>
+<td>最低 4 GB，推荐 8 GB</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p>注意 Windows 是<strong>通过 WSL2</strong>支持的。原生 Windows 上有安装脚本，但官方把 WSL2 列为受支持环境。</p>
+</blockquote>
+<h2 id="22-安装">2.2 安装</h2>
+<p><strong>官方安装脚本（推荐）</strong></p>
+<p>macOS / Linux：</p>
+<pre><code class="language-shell">curl -fsSL https://chatgpt.com/codex/install.sh | sh
+</code></pre>
+<p>Windows PowerShell：</p>
+<pre><code class="language-shell">powershell -ExecutionPolicy ByPass -c &quot;irm https://chatgpt.com/codex/install.ps1 | iex&quot;
+</code></pre>
+<p>安装器默认从 <code>https://releases.openai.com/codex</code> 下载，元数据或资源不可用时回落到 GitHub Releases。想强制走 GitHub Releases：</p>
+<pre><code class="language-shell">curl -fsSL https://chatgpt.com/codex/install.sh | CODEX_INSTALLER_USE_RELEASES_OPENAI_COM=false sh
+</code></pre>
+<p><strong>包管理器</strong></p>
+<pre><code class="language-shell">npm install -g @openai/codex     # npm
+brew install --cask codex        # Homebrew
+</code></pre>
+<p><strong>手动下载二进制</strong></p>
+<p>从 <a href="https://github.com/openai/codex/releases/latest">最新 GitHub Release</a> 取对应平台的包：</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>平台</th>
+<th>文件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>macOS Apple Silicon</td>
+<td><code>codex-aarch64-apple-darwin.tar.gz</code></td>
+</tr>
+<tr>
+<td>macOS Intel</td>
+<td><code>codex-x86_64-apple-darwin.tar.gz</code></td>
+</tr>
+<tr>
+<td>Linux x86_64</td>
+<td><code>codex-x86_64-unknown-linux-musl.tar.gz</code></td>
+</tr>
+<tr>
+<td>Linux arm64</td>
+<td><code>codex-aarch64-unknown-linux-musl.tar.gz</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>解压出来的可执行文件名里带平台后缀（如 <code>codex-x86_64-unknown-linux-musl</code>），自己重命名成 <code>codex</code>。</p>
+<p><strong>验证与升级</strong></p>
+<pre><code class="language-shell">codex --version
+codex update        # 升级到最新版
+codex doctor        # 诊断安装、配置、认证、运行时健康状况
+</code></pre>
+<blockquote>
+<p><code>codex doctor</code> 是被低估的命令。配置不生效、认证有问题、沙箱起不来，先跑它。</p>
+</blockquote>
+<h2 id="23-登录">2.3 登录</h2>
+<pre><code class="language-shell">codex
+</code></pre>
+<p>首次运行选 <strong>Sign in with ChatGPT</strong>。推荐用 ChatGPT 账号登录，这样 Codex 用量走你的 Plus / Pro / Business / Edu / Enterprise 计划。</p>
+<p>也可以用 API key，但需要额外配置。相关的配置项：</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>配置键</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>forced_login_method</code></td>
+<td>限制用户可用的登录方式</td>
+</tr>
+<tr>
+<td><code>forced_chatgpt_workspace_id</code></td>
+<td>把 ChatGPT 登录限定到一个或多个 workspace</td>
+</tr>
+<tr>
+<td><code>cli_auth_credentials_store</code></td>
+<td>凭证存哪：<code>file</code>（默认）/ <code>keyring</code> / <code>auto</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>命令：</p>
+<pre><code class="language-shell">codex login       # 管理登录
+codex logout      # 清除已存储的认证凭证
+</code></pre>
+<p>会话内用 <code>/logout</code> 退出登录。</p>
+<h2 id="24-第一次会话">2.4 第一次会话</h2>
+<pre><code class="language-shell">cd /path/to/your/project
+codex
+</code></pre>
+<p>建议按这个顺序走一遍：</p>
+<pre><code>这个项目是做什么的？
+</code></pre>
+<pre><code>主入口在哪里？解释一下目录结构
+</code></pre>
+<pre><code>给主文件加一个 hello world 函数
+</code></pre>
+<pre><code>/diff
+</code></pre>
+<pre><code>把改动提交上去，写一条描述清楚的 commit message
+</code></pre>
+<p>跑完这五步，你就已经用过核心循环了：探索 → 理解 → 修改 → 检查 → 交付。</p>
+<p>也可以带初始提示直接启动：</p>
+<pre><code class="language-shell">codex &quot;解释一下这个代码库&quot;
+</code></pre>
+<h2 id="25-沙箱与审批最该先搞懂的一件事">2.5 沙箱与审批：最该先搞懂的一件事</h2>
+<p>这是 Codex 的核心设计，也是它和同类工具差别最大的地方。<strong>沙箱</strong>和<strong>审批策略</strong>是两个正交的维度：</p>
+<ul>
+<li><strong>沙箱</strong>决定"命令能碰到什么"——文件系统和网络的边界。</li>
+<li><strong>审批策略</strong>决定"什么时候来问你"。</li>
+</ul>
+<h3 id="沙箱模式sandbox_mode">沙箱模式（<code>sandbox_mode</code>）</h3>
+<p>源码 <code>codex-rs/protocol/src/config_types.rs</code> 的 <code>SandboxMode</code> 枚举：</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>值</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>read-only</code></td>
+<td><strong>默认</strong>。只能读，不能改文件，不能联网</td>
+</tr>
+<tr>
+<td><code>workspace-write</code></td>
+<td>可以改工作区内的文件；细节由 <code>sandbox_workspace_write</code> 配</td>
+</tr>
+<tr>
+<td><code>danger-full-access</code></td>
+<td>不设限。<strong>只在容器或虚拟机里用</strong></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="审批策略approval_policy">审批策略（<code>approval_policy</code>）</h3>
+<p>源码 <code>codex-rs/protocol/src/protocol.rs</code> 的 <code>AskForApproval</code> 枚举：</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>值</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>untrusted</code></td>
+<td>面向标记为不受信任的项目：命令都要审批，除非有 execpolicy 规则显式放行</td>
+</tr>
+<tr>
+<td><code>on-request</code></td>
+<td><strong>默认</strong>。由模型决定什么时候来问你（旧别名 <code>on-failure</code> 仍可用）</td>
+</tr>
+<tr>
+<td><code>granular</code></td>
+<td>细粒度：逐类开关审批流</td>
+</tr>
+<tr>
+<td><code>never</code></td>
+<td>永不询问。失败直接回给模型，不升级给你</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>granular</code> 下可以逐项配置（<code>GranularApprovalConfig</code>）：</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>字段</th>
+<th>控制什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sandbox_approval</code></td>
+<td>shell 命令审批请求，含提权请求</td>
+</tr>
+<tr>
+<td><code>rules</code></td>
+<td>execpolicy <code>prompt</code> 规则触发的询问</td>
+</tr>
+<tr>
+<td><code>skill_approval</code></td>
+<td>技能脚本执行触发的审批</td>
+</tr>
+<tr>
+<td><code>request_permissions</code></td>
+<td><code>request_permissions</code> 工具触发的询问</td>
+</tr>
+<tr>
+<td><code>mcp_elicitations</code></td>
+<td>MCP 服务器的 elicitation 询问</td>
+</tr>
+</tbody>
+</table></div>
+<p>字段为 <code>true</code> 表示该类请求会呈现给你；为 <code>false</code> 表示<strong>自动拒绝</strong>而不是弹给你。</p>
+<h3 id="组合起来用">组合起来用</h3>
+<p>两个维度组合出实际的工作姿态：</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>场景</th>
+<th><code>sandbox_mode</code></th>
+<th><code>approval_policy</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>探索陌生代码库</td>
+<td><code>read-only</code></td>
+<td><code>on-request</code></td>
+</tr>
+<tr>
+<td>日常开发</td>
+<td><code>workspace-write</code></td>
+<td><code>on-request</code></td>
+</tr>
+<tr>
+<td>长任务、少打断</td>
+<td><code>workspace-write</code></td>
+<td><code>never</code></td>
+</tr>
+<tr>
+<td>敏感改动</td>
+<td><code>workspace-write</code></td>
+<td><code>untrusted</code></td>
+</tr>
+<tr>
+<td>容器内全自动</td>
+<td><code>danger-full-access</code></td>
+<td><code>never</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>会话里用 <code>/permissions</code> 交互式选择"Codex 被允许做什么"，用 <code>/status</code> 查看当前生效的设置。</p>
+<p>⚠️ <code>danger-full-access</code> + <code>never</code> 是全放行组合，<strong>只应该在容器、虚拟机或一次性环境里用</strong>。不要在你的日常开发机上这么配。</p>
+<h3 id="相关命令">相关命令</h3>
+<pre><code>/permissions          选择 Codex 被允许做什么
+/elevate-sandbox      设置提权的 agent 沙箱
+/sandbox-add-read-dir &lt;绝对路径&gt;    让沙箱能读某个目录
+</code></pre>
+<pre><code class="language-shell">codex sandbox &lt;命令&gt;   # 在 Codex 提供的沙箱里跑一条命令
+</code></pre>
+<p>最后那条很实用：可以拿来单独验证某个命令在沙箱里到底能不能跑通。</p>
+<h2 id="26-命令速查">2.6 命令速查</h2>
+<h3 id="shell-命令">Shell 命令</h3>
+<p>来自 <code>codex-rs/cli/src/main.rs</code> 的子命令定义：</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>命令</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>codex</code></td>
+<td>启动交互式会话</td>
+</tr>
+<tr>
+<td><code>codex "任务"</code></td>
+<td>带初始提示启动</td>
+</tr>
+<tr>
+<td><code>codex exec</code>（别名 <code>e</code>）</td>
+<td>非交互执行</td>
+</tr>
+<tr>
+<td><code>codex review</code></td>
+<td>非交互地跑一次代码审查</td>
+</tr>
+<tr>
+<td><code>codex resume</code></td>
+<td>恢复之前的交互式会话（默认弹选择器，<code>--last</code> 接最近一次）</td>
+</tr>
+<tr>
+<td><code>codex fork</code></td>
+<td>从历史会话分叉（默认选择器，<code>--last</code> 分叉最近一次）</td>
+</tr>
+<tr>
+<td><code>codex queue</code></td>
+<td>给已有会话排队一条消息</td>
+</tr>
+<tr>
+<td><code>codex apply</code>（别名 <code>a</code>）</td>
+<td>把 Codex 产出的最新 diff 以 <code>git apply</code> 应用到本地工作区</td>
+</tr>
+<tr>
+<td><code>codex login</code> / <code>logout</code></td>
+<td>管理登录 / 清除凭证</td>
+</tr>
+<tr>
+<td><code>codex mcp</code></td>
+<td>管理外部 MCP 服务器</td>
+</tr>
+<tr>
+<td><code>codex plugin</code></td>
+<td>管理插件</td>
+</tr>
+<tr>
+<td><code>codex mcp-server</code></td>
+<td>把 Codex 自己作为 MCP 服务器启动（stdio）</td>
+</tr>
+<tr>
+<td><code>codex app</code></td>
+<td>启动桌面应用（缺失则打开安装器；macOS / Windows）</td>
+</tr>
+<tr>
+<td><code>codex cloud</code></td>
+<td><strong>实验性</strong>。浏览 Codex Cloud 任务并把改动应用到本地</td>
+</tr>
+<tr>
+<td><code>codex agents</code></td>
+<td>浏览共享本地 app-server 守护进程上的所有 agent 会话</td>
+</tr>
+<tr>
+<td><code>codex sandbox</code></td>
+<td>在 Codex 沙箱里执行命令</td>
+</tr>
+<tr>
+<td><code>codex doctor</code></td>
+<td>诊断安装、配置、认证、运行时健康状况</td>
+</tr>
+<tr>
+<td><code>codex update</code></td>
+<td>升级到最新版</td>
+</tr>
+<tr>
+<td><code>codex archive</code> / <code>unarchive</code> / <code>delete</code></td>
+<td>归档 / 取消归档 / 永久删除已保存会话</td>
+</tr>
+<tr>
+<td><code>codex completion &lt;shell&gt;</code></td>
+<td>生成 shell 补全脚本（默认 bash）</td>
+</tr>
+<tr>
+<td><code>codex features</code></td>
+<td>查看功能开关</td>
+</tr>
+<tr>
+<td><code>codex debug</code></td>
+<td>调试工具</td>
+</tr>
+</tbody>
+</table></div>
+<p>常用全局参数：</p>
+<pre><code class="language-shell">codex -c key=value            # 临时覆盖任意配置项
+codex -c log_dir=./.codex-log # 开启 TUI 明文日志
+</code></pre>
+<h3 id="斜杠命令">斜杠命令</h3>
+<p>以下命令名和描述直接来自 <code>codex-rs/tui/src/slash_command.rs</code> 的 <code>description()</code>，是官方原文的中译。</p>
+<p><strong>会话管理</strong></p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>命令</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/new</code></td>
+<td>在会话中开一段新对话</td>
+</tr>
+<tr>
+<td><code>/clear</code></td>
+<td>清屏并开新对话</td>
+</tr>
+<tr>
+<td><code>/resume</code></td>
+<td>恢复已保存的对话</td>
+</tr>
+<tr>
+<td><code>/fork</code></td>
+<td>分叉当前对话</td>
+</tr>
+<tr>
+<td><code>/rename</code></td>
+<td>重命名当前线程</td>
+</tr>
+<tr>
+<td><code>/archive</code></td>
+<td>归档本会话并退出</td>
+</tr>
+<tr>
+<td><code>/delete</code></td>
+<td>永久删除本会话并退出</td>
+</tr>
+<tr>
+<td><code>/compact</code></td>
+<td>摘要对话以避免触到上下文上限</td>
+</tr>
+<tr>
+<td><code>/recap</code></td>
+<td>立即摘要当前对话</td>
+</tr>
+<tr>
+<td><code>/side</code>、<code>/btw</code></td>
+<td>在临时分叉里开一段旁支对话</td>
+</tr>
+<tr>
+<td><code>/quit</code>、<code>/exit</code></td>
+<td>退出 Codex</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>干活</strong></p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>命令</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/init</code></td>
+<td>生成一份 <code>AGENTS.md</code>，写好给 Codex 的项目说明</td>
+</tr>
+<tr>
+<td><code>/review</code></td>
+<td>审查当前改动并找出问题（支持内联参数）</td>
+</tr>
+<tr>
+<td><code>/plan</code></td>
+<td>切到 Plan 模式</td>
+</tr>
+<tr>
+<td><code>/goal</code></td>
+<td>设置或查看长任务的目标</td>
+</tr>
+<tr>
+<td><code>/diff</code></td>
+<td>显示 git diff（含未跟踪文件）</td>
+</tr>
+<tr>
+<td><code>/mention</code></td>
+<td>提及一个文件</td>
+</tr>
+<tr>
+<td><code>/skills</code></td>
+<td>使用技能改善 Codex 在特定任务上的表现</td>
+</tr>
+<tr>
+<td><code>/agents</code></td>
+<td>查看并切换所有活跃 agent 会话</td>
+</tr>
+<tr>
+<td><code>/auto-review</code></td>
+<td>批准某次自动审查拒绝的一次重试</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>配置</strong></p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>命令</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/model</code></td>
+<td>选择模型和推理投入档位</td>
+</tr>
+<tr>
+<td><code>/permissions</code></td>
+<td>选择 Codex 被允许做什么</td>
+</tr>
+<tr>
+<td><code>/status</code></td>
+<td>显示当前会话配置和 token 用量</td>
+</tr>
+<tr>
+<td><code>/mcp</code></td>
+<td>列出已配置的 MCP 工具（<code>/mcp verbose</code> 看详情）</td>
+</tr>
+<tr>
+<td><code>/plugins</code></td>
+<td>浏览插件</td>
+</tr>
+<tr>
+<td><code>/apps</code></td>
+<td>管理 apps</td>
+</tr>
+<tr>
+<td><code>/hooks</code></td>
+<td>查看和管理生命周期 hooks</td>
+</tr>
+<tr>
+<td><code>/memories</code></td>
+<td>配置记忆的使用与生成</td>
+</tr>
+<tr>
+<td><code>/experimental</code></td>
+<td>开关实验性功能</td>
+</tr>
+<tr>
+<td><code>/import</code></td>
+<td>从 Claude Code 导入设置、本项目配置和近期对话</td>
+</tr>
+<tr>
+<td><code>/debug-config</code></td>
+<td>显示配置层级与需求来源，用于排查</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>环境与界面</strong></p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>命令</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/cd</code></td>
+<td>切换当前工作目录</td>
+</tr>
+<tr>
+<td><code>/pwd</code></td>
+<td>显示当前工作目录</td>
+</tr>
+<tr>
+<td><code>/ide</code></td>
+<td>引入 IDE 的当前选区、打开的文件等上下文</td>
+</tr>
+<tr>
+<td><code>/keymap</code></td>
+<td>重映射 TUI 快捷键</td>
+</tr>
+<tr>
+<td><code>/vim</code></td>
+<td>开关 composer 的 Vim 模式</td>
+</tr>
+<tr>
+<td><code>/theme</code></td>
+<td>选择语法高亮主题</td>
+</tr>
+<tr>
+<td><code>/statusline</code>、<code>/title</code></td>
+<td>配置状态栏 / 终端标题显示哪些项</td>
+</tr>
+<tr>
+<td><code>/personality</code></td>
+<td>选择 Codex 的沟通风格</td>
+</tr>
+<tr>
+<td><code>/raw</code></td>
+<td>切换原始滚动模式，方便终端选中复制</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>其他</strong></p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>命令</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/copy</code></td>
+<td>复制最后一条回复、代码块或引用</td>
+</tr>
+<tr>
+<td><code>/export</code></td>
+<td>把对话导出为 markdown</td>
+</tr>
+<tr>
+<td><code>/usage</code></td>
+<td>查看账号用量或用量限额重置</td>
+</tr>
+<tr>
+<td><code>/ps</code> / <code>/stop</code></td>
+<td>列出 / 停止后台终端</td>
+</tr>
+<tr>
+<td><code>/app</code></td>
+<td>在桌面应用里继续本会话</td>
+</tr>
+<tr>
+<td><code>/rollout</code></td>
+<td>打印 rollout 文件路径</td>
+</tr>
+<tr>
+<td><code>/feedback</code></td>
+<td>把日志发给维护者</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p>部分命令受功能开关控制，不一定出现在你的 <code>/</code> 菜单里（如 <code>/plan</code>、<code>/apps</code>、<code>/plugins</code>、<code>/usage</code>、<code>/goal</code>、<code>/personality</code>）。看不到就用 <code>/experimental</code> 或 <code>codex features</code> 查一下。</p>
+</blockquote>
+<h2 id="27-推理投入档位">2.7 推理投入档位</h2>
+<p><code>ReasoningEffort</code> 枚举（<code>codex-rs/protocol/src/openai_models.rs</code>）：</p>
+<pre><code>none · minimal · low · medium（默认）· high · xhigh · max · ultra · persistent
+</code></pre>
+<p>用 <code>/model</code> 同时选模型和这个档位。</p>
+<p>档位不是越高越好——它是在同一个模型里拿 token 花费换思考深度。编码和长周期任务对它敏感，简单改动、格式调整这类任务在低档位上质量往往不掉。<strong>先在默认 <code>medium</code> 上跑，觉得不够再往上提</strong>，而不是一上来就拉满。</p>
+<blockquote>
+<p>具体有哪些模型可选、各自定位如何，随版本变化很快。用 <code>/model</code> 看你账号当前实际可选的列表，不要照抄任何文章里写死的模型名——包括本书。</p>
+</blockquote>
+<h2 id="28-配置文件在哪">2.8 配置文件在哪</h2>
+<p>Codex 的配置以 TOML 为主，位于 <code>CODEX_HOME</code>（默认 <code>~/.codex/</code>）：</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>路径</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>~/.codex/config.toml</code></td>
+<td>主配置</td>
+</tr>
+<tr>
+<td><code>~/.codex/&lt;name&gt;.config.toml</code></td>
+<td>具名 profile（profile-v2）</td>
+</tr>
+<tr>
+<td><code>~/.codex/history.jsonl</code></td>
+<td>会话历史（由 <code>history</code> 配置项控制）</td>
+</tr>
+<tr>
+<td><code>./AGENTS.md</code></td>
+<td>项目指令，<strong>入版本库</strong></td>
+</tr>
+<tr>
+<td><code>./AGENTS.override.md</code></td>
+<td>本地覆盖，<strong>加 .gitignore</strong></td>
+</tr>
+<tr>
+<td><code>.codex/skills/&lt;name&gt;/SKILL.md</code></td>
+<td>项目技能</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>/debug-config</code> 会打印出配置层级和各项的来源，排查"我明明配了却不生效"时用它。</p>
+<hr />
+<h1 id="第三篇核心能力详解">第三篇：核心能力详解</h1>
+<p>选错机制会很别扭。先看这张决策表：</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>你想要的</th>
+<th>用哪个</th>
+<th>为什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>每次会话都要知道的事实（构建命令、目录约定）</td>
+<td><strong>AGENTS.md</strong></td>
+<td>会话开始就加载，永远在场</td>
+</tr>
+<tr>
+<td>一套重复的多步流程</td>
+<td><strong>Skill</strong></td>
+<td>调用时才加载，平时几乎不占上下文</td>
+</tr>
+<tr>
+<td>必须每次都发生的确定性动作</td>
+<td><strong>Hook</strong></td>
+<td>生命周期钩子，不依赖模型判断</td>
+</tr>
+<tr>
+<td>命令能碰到什么的硬边界</td>
+<td><strong>沙箱</strong></td>
+<td>由操作系统层面约束，模型绕不过</td>
+</tr>
+<tr>
+<td>什么时候来问你</td>
+<td><strong>审批策略</strong></td>
+<td>和沙箱正交，独立配置</td>
+</tr>
+<tr>
+<td>接外部系统（数据库、Jira、Slack）</td>
+<td><strong>MCP</strong></td>
+<td>标准协议，一次接入到处可用</td>
+</tr>
+<tr>
+<td>在不同配置之间切换</td>
+<td><strong>Profile</strong></td>
+<td>一组配置的具名快照</td>
+</tr>
+<tr>
+<td>打包分发给团队</td>
+<td><strong>Plugin</strong></td>
+<td>一次安装带走全部配置</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>最重要的判断准则</strong>：AGENTS.md 是<strong>事实</strong>，Skill 是<strong>流程</strong>，Hook 是<strong>规则</strong>，沙箱是<strong>边界</strong>。如果 AGENTS.md 里出现了"第一步……第二步……"，那它应该是个 Skill；出现了"每次都必须……"，那它应该是个 Hook；出现了"绝对不许碰……"，那它应该是沙箱或 execpolicy。</p>
+<h2 id="31-agentsmd项目指令">3.1 AGENTS.md：项目指令</h2>
+<p><code>AGENTS.md</code> 是一个普通的 Markdown 文件，Codex 在会话开始时读它。它是你把"要反复解释的东西"写下来的地方。</p>
+<h3 id="发现规则">发现规则</h3>
+<p>来自源码 <code>codex-rs/core/src/agents_md.rs</code> 的文件头注释，这套规则值得完整理解：</p>
+<ol>
+<li><strong>确定项目根</strong>：从当前工作目录向上走，直到找到 <code>project_root_markers</code> 里配置的标记。未配置时默认标记是 <code>.git</code>。找不到标记就只考虑当前工作目录；标记列表设为空则禁用向上遍历。</li>
+<li><strong>收集</strong>：从项目根一路向下到当前工作目录（含两端），把途中每一个 <code>AGENTS.md</code> 都收集起来，<strong>按这个顺序拼接</strong>。</li>
+<li><strong>不越过项目根</strong>：向上遍历到项目根就停。</li>
+</ol>
+<p>这套规则的实际含义：<strong>monorepo 里可以分层写</strong>。仓库根放全局约定，<code>packages/web/AGENTS.md</code> 放前端专属约定；在 <code>packages/web/</code> 下启动 Codex，两份都会加载，且子目录的排在后面（更靠近你的指令后被读到）。</p>
+<p>相关常量与配置：</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>项</th>
+<th>值 / 说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>默认文件名</td>
+<td><code>AGENTS.md</code></td>
+</tr>
+<tr>
+<td>本地覆盖文件名</td>
+<td><code>AGENTS.override.md</code></td>
+</tr>
+<tr>
+<td>拼接分隔符</td>
+<td><code>\n\n--- project-doc ---\n\n</code>（用户指令与项目文档之间）</td>
+</tr>
+<tr>
+<td><code>project_doc_max_bytes</code></td>
+<td>所有项目指令内容的总字节上限，默认 <strong>32 KB</strong></td>
+</tr>
+<tr>
+<td><code>project_doc_fallback_filenames</code></td>
+<td><code>AGENTS.md</code> 缺失时依次尝试的备选文件名，默认<strong>空列表</strong></td>
+</tr>
+<tr>
+<td><code>project_root_markers</code></td>
+<td>判定项目根的标记，默认 <code>.git</code></td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><code>project_doc_fallback_filenames</code> 默认是空的。想让 Codex 也读 <code>CLAUDE.md</code> 或 <code>.cursorrules</code>，得自己配：</p>
+<p><code>toml
+project_doc_fallback_filenames = ["CLAUDE.md", ".cursorrules"]</code></p>
+</blockquote>
+<h3 id="生成初稿">生成初稿</h3>
+<pre><code>/init
+</code></pre>
+<p>官方描述是 "create an AGENTS.md file with instructions for Codex"。它会分析代码库生成一份初稿，你再往上加它推不出来的东西。</p>
+<h3 id="写出真正被遵守的指令">写出真正被遵守的指令</h3>
+<p>AGENTS.md 是作为上下文注入的，不是强制配置。写法直接影响遵守率。</p>
+<p><strong>篇幅</strong>：32 KB 是硬上限，但别贴着上限写。控制在 200 行以内，越长越稀释。</p>
+<p><strong>具体</strong>：写能被验证的指令。</p>
+<pre><code class="language-markdown">✅ 用 2 空格缩进
+✅ 提交前跑 `pnpm test`
+✅ API handler 放在 `src/api/handlers/`
+
+❌ 代码要格式化好
+❌ 记得测试
+❌ 保持文件组织有序
+</code></pre>
+<p><strong>一致</strong>：两条规则互相矛盾时，模型可能随机挑一条。定期清理过期和冲突的条目。</p>
+<h3 id="一份能用的-agentsmd-模板">一份能用的 AGENTS.md 模板</h3>
+<pre><code class="language-markdown"># 项目名
+
+一句话说清这个项目是干什么的。
+
+## 构建与测试
+
+- 安装依赖：`pnpm install`
+- 开发服务器：`pnpm dev`（跑在 3000 端口）
+- 单元测试：`pnpm test`
+- 提交前必须通过：`pnpm lint &amp;&amp; pnpm typecheck &amp;&amp; pnpm test`
+
+## 目录约定
+
+- `src/api/handlers/` — HTTP 路由处理
+- `src/domain/` — 纯业务逻辑，不允许 import 任何 IO 模块
+- `src/infra/` — 数据库、外部服务客户端
+
+## 约定
+
+- 用 2 空格缩进，不用 tab。
+- 新增依赖前先问，这个项目刻意保持依赖精简。
+- 数据库改动必须配 migration 文件，不要直接改 schema.sql。
+
+## 已知坑
+
+- `src/legacy/report.ts` 有一套自己的日期处理，不要用 date-fns 去&quot;统一&quot;它，
+  下游有三个报表依赖它现在的时区行为。
+- CI 上 `test:e2e` 偶发超时，重跑一次通常就好，不要改超时阈值。
+</code></pre>
+<p>注意最后一节。<strong>"已知坑"往往是整份 AGENTS.md 里价值最高的部分</strong>——那是模型从代码里推不出来的东西。</p>
+<h3 id="agentsoverridemd">AGENTS.override.md</h3>
+<p>个人的、不该进版本库的偏好放这里：你的沙箱地址、你偏好的测试数据、你个人的调试习惯。记得加 <code>.gitignore</code>。</p>
+<h2 id="32-配置分层与-profile">3.2 配置分层与 Profile</h2>
+<p>Codex 的配置是<strong>分层</strong>的，这是它面向团队和企业的设计。<code>/debug-config</code> 会显示"配置层级与需求来源"，正是为了排查多层叠加后的最终值。</p>
+<h3 id="常用配置项">常用配置项</h3>
+<p>从 <code>codex-rs/config/src/config_toml.rs</code> 的 <code>ConfigToml</code> 定义摘出最常用的：</p>
+<p><strong>模型与上下文</strong></p>
+<pre><code class="language-toml">model = &quot;...&quot;                                # 模型
+review_model = &quot;...&quot;                         # /review 用的模型
+model_provider = &quot;...&quot;                       # 从 model_providers 里选
+model_context_window = 400000                # 上下文窗口（token）
+model_auto_compact_token_limit = 300000      # 触发自动压缩的阈值
+</code></pre>
+<p><strong>权限</strong></p>
+<pre><code class="language-toml">sandbox_mode = &quot;workspace-write&quot;             # read-only | workspace-write | danger-full-access
+approval_policy = &quot;on-request&quot;               # untrusted | on-request | granular | never
+default_permissions = &quot;:read-only&quot;           # 冒号开头是内置档，其他名字从 [permissions] 解析
+
+[sandbox_workspace_write]
+# workspace-write 模式下的细化配置
+</code></pre>
+<p><strong>项目指令</strong></p>
+<pre><code class="language-toml">project_doc_max_bytes = 32768
+project_doc_fallback_filenames = [&quot;CLAUDE.md&quot;]
+</code></pre>
+<p><strong>其他常用</strong></p>
+<pre><code class="language-toml">notify = [&quot;notify-send&quot;, &quot;Codex&quot;]            # 通知用的外部命令
+tool_output_token_limit = 20000              # 工具输出进上下文的 token 预算
+background_terminal_max_timeout = 300000     # 后台终端输出轮询窗口，默认 5 分钟
+allow_login_shell = true                     # 是否允许模型请求 login shell
+mcp_optional_startup_grace_ms = 1000         # 建工具目录时等可选 MCP 的宽限期
+cli_auth_credentials_store = &quot;auto&quot;          # file | keyring | auto
+</code></pre>
+<h3 id="profile一组配置的具名快照">Profile：一组配置的具名快照</h3>
+<pre><code class="language-toml">profile = &quot;safe&quot;          # 默认用哪个
+
+[profiles.safe]
+sandbox_mode = &quot;read-only&quot;
+approval_policy = &quot;untrusted&quot;
+
+[profiles.yolo]
+sandbox_mode = &quot;danger-full-access&quot;
+approval_policy = &quot;never&quot;
+</code></pre>
+<p>也支持 profile-v2：<code>$CODEX_HOME/&lt;name&gt;.config.toml</code> 是一个独立的具名配置文件。</p>
+<h3 id="临时覆盖">临时覆盖</h3>
+<pre><code class="language-shell">codex -c sandbox_mode=read-only
+codex -c model_auto_compact_token_limit=200000
+codex -c log_dir=./.codex-log
+</code></pre>
+<p><code>-c key=value</code> 可以覆盖任意配置键，适合一次性实验，不用改文件。</p>
+<h3 id="企业侧requirementstoml">企业侧：requirements.toml</h3>
+<p>管理员可以用 <code>requirements.toml</code> 施加硬性约束，这一层的优先级高于用户和项目配置。一个具体例子（来自 <code>docs/config.md</code>）：</p>
+<pre><code class="language-toml">allow_managed_hooks_only = true
+</code></pre>
+<p>设成 <code>true</code> 后，用户、项目、会话级的 hook 配置会被忽略，只允许 requirements 和 managed config 层的托管 hook。</p>
+<p>⚠️ 这个开关<strong>只在 <code>requirements.toml</code> 里有效</strong>，写进 <code>config.toml</code> 不会启用托管专属模式。</p>
+<h2 id="33-沙箱的细节">3.3 沙箱的细节</h2>
+<p>2.5 讲了模式选择，这里讲边界本身。</p>
+<p><code>workspace-write</code> 是日常最常用的模式：可以改工作区内的文件，具体范围由 <code>[sandbox_workspace_write]</code> 配置。需要让沙箱额外读某个目录时：</p>
+<pre><code>/sandbox-add-read-dir /absolute/path
+</code></pre>
+<p>想单独验证一条命令在沙箱里能不能跑通：</p>
+<pre><code class="language-shell">codex sandbox &lt;你的命令&gt;
+</code></pre>
+<p>这条命令很适合在配沙箱规则时做验证，比在会话里反复试省事得多。</p>
+<p><strong>execpolicy</strong> 是更细的一层：它用规则描述哪些命令直接放行、哪些必须询问、哪些直接拒绝。<code>untrusted</code> 审批策略正是靠它工作的——"命令都要审批，除非有 execpolicy 规则显式放行"。</p>
+<h2 id="34-skills把重复流程变成一条斜杠命令">3.4 Skills：把重复流程变成一条斜杠命令</h2>
+<p>Skill 是一个带 YAML 前置元数据的 <code>SKILL.md</code>。官方描述：<strong>"use skills to improve how Codex performs specific tasks"</strong>。</p>
+<h3 id="格式">格式</h3>
+<p>来自官方样例（<code>codex-rs/skills/src/assets/samples/</code>）：</p>
+<pre><code class="language-markdown">---
+name: skill-creator
+description: Create or update a Codex skill with appropriately scoped instructions and any needed supporting resources.
+metadata:
+  short-description: Create or update a skill
+---
+
+# Skill Creator
+
+正文：Codex 调用这个技能时该怎么做。
+</code></pre>
+<p>字段：</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>字段</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td>技能名</td>
+</tr>
+<tr>
+<td><code>description</code></td>
+<td>做什么、<strong>什么时候用</strong>。Codex 靠它判断该不该调用</td>
+</tr>
+<tr>
+<td><code>metadata.short-description</code></td>
+<td>列表里显示的短描述</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="description-怎么写"><code>description</code> 怎么写</h3>
+<p>这是决定技能能不能被正确触发的关键。看官方 <code>imagegen</code> 技能的写法——它把「什么时候用」和「什么时候不要用」都写了：</p>
+<blockquote>
+<p>Generate or edit raster images when the task benefits from AI-created bitmap visuals... <strong>Use when</strong> Codex should create a brand-new image, transform an existing image... <strong>Do not use when</strong> the task is better handled by editing existing SVG/vector/code-native assets...</p>
+</blockquote>
+<p><strong>"Do not use when" 和 "Use when" 一样重要。</strong> 只写前者，技能会在不该触发的场合被拉进来。</p>
+<h3 id="官方给的写作原则">官方给的写作原则</h3>
+<p><code>skill-creator</code> 技能本身就是一份技能写作指南，几条原则值得直接搬用：</p>
+<ul>
+<li><strong>假设 Codex 本来就有能力。</strong> 只写会改变它决策、或改善它产出的信息。删掉通用建议、重复指令、臆想的边界情况，以及不能实质澄清任务的例子。</li>
+<li><strong>保住用户意图和范围。</strong> 技能应该支持所请求的任务，而不是替用户改选型、扩大作业范围、改动无关配置，或暗示可以做额外的外部操作。</li>
+<li><strong>具体程度要匹配风险。</strong> 多种做法都合理时，给模型选择空间；只在正确性、安全性、权限或流程确实脆弱时，才用详细步骤、确定性脚本或绝对化措辞。</li>
+</ul>
+<h3 id="存放与使用">存放与使用</h3>
+<p>项目技能放 <code>.codex/skills/&lt;name&gt;/SKILL.md</code>。会话里：</p>
+<pre><code>/skills
+</code></pre>
+<h2 id="35-plan-模式与长任务">3.5 Plan 模式与长任务</h2>
+<p><strong>Plan 模式</strong>（<code>/plan</code>）让 Codex 先给方案再动手。切进去之后它不改代码，只输出计划，你审完再放行。</p>
+<pre><code>/plan 给用户注册加邮箱验证
+</code></pre>
+<p><strong>目标</strong>（<code>/goal</code>）用于长任务：设置或查看一个长期目标，让 Codex 在多轮之间保持方向不漂移。</p>
+<pre><code>/goal 把整个 API 层从 callback 迁移到 async/await，保持测试全绿
+</code></pre>
+<p><strong>Side 对话</strong>（<code>/side</code> 或 <code>/btw</code>）在临时分叉里开一段旁支对话——你想问一个跟当前任务无关的问题，又不想污染主线上下文时用它。问完回到主线，主线上下文不受影响。</p>
+<p>这三个配合起来是长任务的标准姿势：<code>/goal</code> 定方向 → <code>/plan</code> 出方案 → 干活 → 中途有疑问用 <code>/side</code> 问 → <code>/compact</code> 控制上下文 → <code>/review</code> 验收。</p>
+<h2 id="36-mcp把外部系统接进来">3.6 MCP：把外部系统接进来</h2>
+<p>MCP（Model Context Protocol）是把 Codex 连到外部工具、数据库、API 的开放标准。</p>
+<h3 id="管理">管理</h3>
+<pre><code class="language-shell">codex mcp        # 管理外部 MCP 服务器
+</code></pre>
+<pre><code>/mcp             列出已配置的 MCP 工具
+/mcp verbose     看详情
+</code></pre>
+<h3 id="配置">配置</h3>
+<p>MCP 服务器配在 <code>config.toml</code> 的 <code>[mcp_servers]</code> 表里。从 <code>McpServerConfig</code> 定义看，每个服务器支持的字段相当细：</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>字段</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>transport</code></td>
+<td>传输方式</td>
+</tr>
+<tr>
+<td><code>auth</code></td>
+<td>没有已配置授权时用哪种认证流</td>
+</tr>
+<tr>
+<td><code>enabled</code></td>
+<td>为 <code>false</code> 时 Codex 跳过初始化这个服务器</td>
+</tr>
+<tr>
+<td><code>required</code></td>
+<td>为 <code>true</code> 时，该服务器初始化失败会让 <code>codex exec</code> 报错退出</td>
+</tr>
+<tr>
+<td><code>startup_timeout_sec</code></td>
+<td>初始化和首次列工具的超时</td>
+</tr>
+<tr>
+<td><code>tool_timeout_sec</code></td>
+<td>该服务器工具调用的默认超时</td>
+</tr>
+<tr>
+<td><code>enabled_tools</code></td>
+<td>显式白名单，设了就只注册这些工具</td>
+</tr>
+<tr>
+<td><code>disabled_tools</code></td>
+<td>黑名单，在白名单之后再剔除</td>
+</tr>
+<tr>
+<td><code>default_tools_approval_mode</code></td>
+<td>该服务器工具的默认审批模式</td>
+</tr>
+<tr>
+<td><code>omit_tools_from</code></td>
+<td>从哪些面向模型的界面里隐藏这些工具</td>
+</tr>
+<tr>
+<td><code>supports_parallel_tool_calls</code></td>
+<td>是否声明所有工具可并行调用</td>
+</tr>
+<tr>
+<td><code>scopes</code></td>
+<td>MCP 登录时请求的 OAuth scope</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>enabled_tools</code> / <code>disabled_tools</code> 这对组合很实用：一个 MCP 服务器往往暴露几十个工具，全塞进上下文既浪费又容易误触发。<strong>只开你真正要用的那几个。</strong></p>
+<p>OAuth 相关的全局配置：</p>
+<pre><code class="language-toml">mcp_oauth_credentials_store = &quot;auto&quot;    # keyring | file | auto（默认）
+mcp_oauth_callback_port = 8080          # 不设则用系统分配的临时端口
+mcp_oauth_callback_url = &quot;...&quot;          # 自定义回调 URI
+</code></pre>
+<h3 id="反向把-codex-当-mcp-服务器">反向：把 Codex 当 MCP 服务器</h3>
+<pre><code class="language-shell">codex mcp-server
+</code></pre>
+<p>这会把 Codex 自己作为一个 MCP 服务器通过 stdio 暴露出去——别的 MCP 客户端就能把 Codex 当成一个工具来调用。</p>
+<p>⚠️ 不要把 token 明文写进入库的配置里。</p>
+<h2 id="37-hooks确定性的自动化">3.7 Hooks：确定性的自动化</h2>
+<p>AGENTS.md 和 Skill 都是<strong>建议</strong>，模型可能遵守也可能不遵守。Hook 是<strong>保证</strong>：它在生命周期的固定节点执行，跟模型怎么想没关系。</p>
+<pre><code>/hooks          查看和管理生命周期 hooks
+</code></pre>
+<p><strong>判断准则</strong>：如果一件事必须在某个精确时刻发生（每次编辑后格式化、每次提交前跑检查），写 Hook，不要写进 AGENTS.md。</p>
+<p>企业侧可以用 <code>requirements.toml</code> 里的 <code>allow_managed_hooks_only = true</code> 强制只允许托管 hook，屏蔽用户和项目级的 hook 配置（见 3.2）。</p>
+<h2 id="38-会话管理">3.8 会话管理</h2>
+<p>Codex 把会话当成可以持久化、可以分叉、可以归档的一等对象。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>操作</th>
+<th>命令</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>恢复</td>
+<td><code>codex resume</code>（选择器）/ <code>codex resume --last</code></td>
+</tr>
+<tr>
+<td>分叉</td>
+<td><code>codex fork</code> / <code>codex fork --last</code></td>
+</tr>
+<tr>
+<td>排队消息</td>
+<td><code>codex queue</code></td>
+</tr>
+<tr>
+<td>归档</td>
+<td><code>codex archive</code> / <code>/archive</code></td>
+</tr>
+<tr>
+<td>取消归档</td>
+<td><code>codex unarchive</code></td>
+</tr>
+<tr>
+<td>删除</td>
+<td><code>codex delete</code> / <code>/delete</code></td>
+</tr>
+<tr>
+<td>重命名</td>
+<td><code>/rename</code></td>
+</tr>
+<tr>
+<td>导出</td>
+<td><code>/export</code>（导出为 markdown）</td>
+</tr>
+<tr>
+<td>查看所有 agent 会话</td>
+<td><code>codex agents</code> / <code>/agents</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>分叉</strong>是被低估的能力。你走到一半想试一条不同的路线，又不想丢掉当前状态——<code>/fork</code> 出一份，两边独立往前走。</p>
+<p>会话历史写在 <code>~/.codex/history.jsonl</code>，由 <code>history</code> 配置项控制写不写、写什么。</p>
+<h2 id="39-云端与自动化">3.9 云端与自动化</h2>
+<h3 id="非交互执行">非交互执行</h3>
+<pre><code class="language-shell">codex exec &quot;跑一遍测试并总结失败原因&quot;
+codex e &quot;...&quot;                              # 别名
+</code></pre>
+<p><code>codex exec</code> 是脚本和 CI 里的入口。它默认 <code>RUST_LOG=error</code>，消息直接内联打印，不需要另开文件盯日志。</p>
+<p>有个专门的开关：<code>codex exec</code> 的 <code>--skip-git-repo-check</code>（源码 <code>codex-rs/exec/src/cli.rs</code> 里还有 <code>不加载 $CODEX_HOME/config.toml</code> 的选项，认证仍走 <code>CODEX_HOME</code>）——在 CI 里跑时值得关注这类参数，用 <code>codex exec --help</code> 看当前版本的完整列表。</p>
+<h3 id="代码审查">代码审查</h3>
+<pre><code class="language-shell">codex review        # 非交互跑一次代码审查
+</code></pre>
+<pre><code>/review                    审查当前改动
+/review 只看 src/api 下的改动    支持内联参数
+</code></pre>
+<p><code>review_model</code> 配置项可以给审查单独指定模型——审查和写代码对模型的要求不完全一样，分开配是合理的。</p>
+<p><code>/auto-review</code> 用于批准某次自动审查拒绝的一次重试。</p>
+<h3 id="codex-cloud">Codex Cloud</h3>
+<pre><code class="language-shell">codex cloud         # 实验性：浏览 Codex Cloud 任务并把改动应用到本地
+</code></pre>
+<p>云端形态（chatgpt.com/codex）适合派发能并行的、不需要你盯着的任务。本地和云端之间的桥梁就是 <code>codex cloud</code> 和 <code>codex apply</code>：</p>
+<pre><code class="language-shell">codex apply         # 把 Codex 产出的最新 diff 以 git apply 应用到本地工作区
+codex a             # 别名
+</code></pre>
+<blockquote>
+<p>Cloud 部分的官方文档在 <code>developers.openai.com/codex/cloud</code>。本书对云端的覆盖不如本地深入——写作时该域名不可达，云端章节只依据 CLI 侧的接口反推，请以官方文档为准。</p>
+</blockquote>
+<h2 id="310-日志与排查">3.10 日志与排查</h2>
+<pre><code class="language-shell">codex doctor                      # 一站式体检
+codex -c log_dir=./.codex-log     # 开启 TUI 明文日志
+tail -F ./.codex-log/codex-tui.log
+</code></pre>
+<p>Codex 是 Rust 写的，遵循 <code>RUST_LOG</code> 环境变量：</p>
+<pre><code class="language-shell">RUST_LOG=debug codex
+</code></pre>
+<p>TUI 默认把诊断记录在有界的本地存储里；显式设置 <code>log_dir</code> 才会生成明文日志文件。</p>
+<p>会话内的排查命令：</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>命令</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/status</code></td>
+<td>当前会话配置和 token 用量</td>
+</tr>
+<tr>
+<td><code>/debug-config</code></td>
+<td>配置层级与需求来源</td>
+</tr>
+<tr>
+<td><code>/rollout</code></td>
+<td>打印 rollout 文件路径</td>
+</tr>
+<tr>
+<td><code>/feedback</code></td>
+<td>把日志发给维护者</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h1 id="第四篇标准工作流">第四篇：标准工作流</h1>
+<p>工具讲完了，这一篇讲怎么用。<strong>大部分人用不好 Codex，不是因为不知道有哪些功能，而是因为把它当搜索引擎用——一次问一句，拿到答案就走。</strong></p>
+<h2 id="41-从需求到交付的五步链路">4.1 从需求到交付的五步链路</h2>
+<pre><code>探索 → 计划 → 实现 → 验证 → 交付
+</code></pre>
+<p>每一步都有明确的产出物和明确的失败信号。</p>
+<h3 id="第一步探索">第一步：探索</h3>
+<p><strong>目标</strong>：让 Codex 建立起对相关代码的理解，让你确认它理解对了。</p>
+<p>先把沙箱压到只读，这样它想改也改不了：</p>
+<pre><code class="language-shell">codex -c sandbox_mode=read-only
+</code></pre>
+<pre><code>在动手之前，先看一下这个项目里用户注册是怎么走的。
+从入口路由开始，把涉及的文件和它们的职责列出来。先不要改任何东西。
+</code></pre>
+<p><strong>产出物</strong>：一份文件清单 + 数据流描述。</p>
+<p><strong>失败信号</strong>：它开始猜测。看到"通常这类项目会……"、"一般来说……"这种措辞，说明它没找到真东西。这时候要给更具体的线索。</p>
+<h3 id="第二步计划">第二步：计划</h3>
+<p><strong>目标</strong>：拿到一份你能审的方案，而不是一堆已经写好的代码。</p>
+<pre><code>/plan 给用户注册加邮箱验证
+</code></pre>
+<p>Plan 模式下 Codex 只出方案不动手。追加要求：</p>
+<pre><code>说清楚：要改哪些文件、每个文件改什么、需要新增哪些文件、
+数据库要不要动、有哪些你不确定的地方。
+</code></pre>
+<p><strong>这一步是整个流程里投入产出比最高的。</strong> 五分钟审方案，能省掉半小时审一个方向就错了的 diff。</p>
+<p><strong>审方案时重点看三件事</strong>：</p>
+<ol>
+<li>它有没有漏掉你知道但没说的约束？（漏了就补进 AGENTS.md，而不是只在对话里说）</li>
+<li>它列的"不确定的地方"你能不能现在就回答掉？</li>
+<li>改动范围是不是超出了你的预期？超出了就明确划界。</li>
+</ol>
+<p>长任务额外加一步：</p>
+<pre><code>/goal 邮箱验证功能完整上线，含迁移、测试和文档
+</code></pre>
+<h3 id="第三步实现">第三步：实现</h3>
+<p>切到可写沙箱：</p>
+<pre><code>/permissions
+</code></pre>
+<p>选 workspace-write。然后：</p>
+<pre><code>按这个方案实现。每完成一个文件停一下告诉我，我要看着走。
+</code></pre>
+<p>或者放手：</p>
+<pre><code>按这个方案实现，全部做完再告诉我。
+</code></pre>
+<p><strong>选择标准</strong>：改动局限在你熟悉的代码里 → 放手；碰到你不熟或者风险高的地方 → 分步。</p>
+<p><strong>中途要不要打断？</strong> 如果它走偏了，打断并说清楚哪里偏了。<strong>不要用"不对，重来"</strong> ——它会丢掉已经做对的部分。用"第 2 步做错了，X 应该是 Y，其他保留"。</p>
+<h3 id="第四步验证">第四步：验证</h3>
+<p><strong>这是最容易被跳过、也最不该跳过的一步。</strong></p>
+<pre><code>/diff
+</code></pre>
+<p>先自己扫一眼 diff，再让它验证：</p>
+<pre><code>跑测试和 lint，把真实输出贴给我。
+</code></pre>
+<p>注意措辞：<strong>"把真实输出贴给我"</strong>。不加这句，它可能会说"测试通过了"而没真跑。</p>
+<p>然后用独立的审查通道：</p>
+<pre><code>/review
+</code></pre>
+<p><code>/review</code> 走的是独立的审查流程（还能用 <code>review_model</code> 配单独的模型），比在同一个上下文里问"你觉得你写得对吗"可靠得多——后者有明显的自我确认偏误。</p>
+<p><strong>验证清单</strong>：</p>
+<ul>
+<li>[ ] <code>/diff</code> 自己扫过一遍</li>
+<li>[ ] 测试跑了，输出贴出来了</li>
+<li>[ ] Lint / typecheck 过了</li>
+<li>[ ] <code>/review</code> 跑过，问题都处理了</li>
+<li>[ ] 改动真的解决了原始问题（不是绕过了它）</li>
+<li>[ ] 没有引入新的依赖（除非你批准过）</li>
+<li>[ ] 边界情况：空输入、超长输入、并发、失败重试</li>
+</ul>
+<h3 id="第五步交付">第五步：交付</h3>
+<pre><code>把改动提交，commit message 按项目的约定写。
+然后 push 到一个新分支并开 PR，PR 描述里说清楚改了什么、为什么、怎么验证的。
+</code></pre>
+<p><strong>交付之后还有一步</strong>：如果这次会话里有任何"我又解释了一遍"的时刻，把那条解释写进 AGENTS.md。这是让下一次更省力的唯一办法。</p>
+<h2 id="42-提示词模板库">4.2 提示词模板库</h2>
+<p>以下模板可以直接存成 Skill，变成 <code>/命令</code>。</p>
+<h3 id="理解陌生代码">理解陌生代码</h3>
+<pre><code>我要改 &lt;功能&gt;。在动手之前：
+1. 找到相关的入口点
+2. 画出从入口到数据落库的调用链
+3. 列出这条链路上任何看起来不寻常的地方（自定义逻辑、注释里的警告、绕过标准做法的写法）
+先不要改任何东西。
+</code></pre>
+<h3 id="定位-bug">定位 Bug</h3>
+<pre><code>现象：&lt;具体描述，包含实际输入和实际输出&gt;
+期望：&lt;期望输出&gt;
+复现步骤：&lt;步骤&gt;
+
+先找到根因再改。找到之后先告诉我根因是什么，我确认后你再动手。
+不要在没有确认根因的情况下&quot;试着修一下&quot;。
+</code></pre>
+<p>最后一句很重要。没有它，模型的默认倾向是快速给出一个看起来合理的修改。</p>
+<h3 id="重构">重构</h3>
+<pre><code>重构 &lt;目标&gt;，约束：
+- 外部行为完全不变，现有测试必须全绿
+- 不新增依赖
+- 一次只做一类改动，先做 &lt;A&gt;，做完让我看，再做 &lt;B&gt;
+
+开始前先告诉我你打算怎么拆这几步。
+</code></pre>
+<h3 id="写测试">写测试</h3>
+<pre><code>给 &lt;模块&gt; 补测试。要求：
+- 覆盖正常路径、边界情况、错误路径
+- 用项目现有的测试工具和风格（先看一下已有的写法）
+- 不要为了覆盖率写没有意义的断言
+写完把测试跑一遍，贴输出。
+</code></pre>
+<h3 id="代码审查_1">代码审查</h3>
+<pre><code>/review 重点看：正确性 bug（给出具体触发条件）、
+重复实现了已有能力的地方、明显的性能问题。
+每条给出 文件:行号。不确定的标注&quot;不确定&quot;。
+不要提风格问题，lint 会管。
+</code></pre>
+<h2 id="43-反模式清单">4.3 反模式清单</h2>
+<h3 id="一个会话干所有事">❌ 一个会话干所有事</h3>
+<p>上下文被无关内容填满，压缩后早期的关键约定丢失，模型开始犯低级错误。</p>
+<p><strong>改法</strong>：一个任务一个会话，<code>/new</code> 是你最好的朋友。临时插问用 <code>/side</code>。</p>
+<h3 id="把约定只在对话里说">❌ 把约定只在对话里说</h3>
+<p>"记住我们这个项目不用 lodash" —— 说了，当场生效了，压缩之后没了。</p>
+<p><strong>改法</strong>：写进 AGENTS.md。判断标准：这条约定下次会话还需要吗？需要就写进去。</p>
+<h3 id="一上来就-danger-full-access-never">❌ 一上来就 <code>danger-full-access</code> + <code>never</code></h3>
+<p>图省事把两个维度都拉满，等于把沙箱这层设计白白扔掉。</p>
+<p><strong>改法</strong>：从 <code>workspace-write</code> + <code>on-request</code> 开始，被问烦了再往下调，而不是反过来。真要全放行，进容器。</p>
+<h3 id="不看方案直接批准">❌ 不看方案直接批准</h3>
+<p>Plan 模式给了方案，扫一眼觉得"差不多"就批了。然后花二十分钟 review 一个方向就错了的 diff。</p>
+<p><strong>改法</strong>：审方案的时间应该和审 diff 的时间相当。</p>
+<h3 id="相信测试通过了这句话">❌ 相信"测试通过了"这句话</h3>
+<p><strong>改法</strong>：永远要求"把真实输出贴出来"，并且自己 <code>/diff</code> 扫一遍。</p>
+<h3 id="在没有-git-保护的情况下放手让它干">❌ 在没有 Git 保护的情况下放手让它干</h3>
+<p><strong>改法</strong>：动手前先 commit 或者建分支。有了 Git 兜底，你才敢放宽权限。</p>
+<h3 id="用模糊的纠正">❌ 用模糊的纠正</h3>
+<p>"不对"、"这样不行"、"重新弄一下"。模型不知道哪里不对，会随机改一个方向，经常把对的部分也一起改掉。</p>
+<p><strong>改法</strong>：具体到哪一步、哪个文件、哪个判断错了，以及正确的是什么。</p>
+<h3 id="mcp-服务器全量接入">❌ MCP 服务器全量接入</h3>
+<p>一个 MCP 服务器暴露几十个工具，全塞进上下文既浪费又容易误触发。</p>
+<p><strong>改法</strong>：用 <code>enabled_tools</code> 只开你真正要用的那几个。</p>
+<h3 id="在陌生仓库里直接放宽权限">❌ 在陌生仓库里直接放宽权限</h3>
+<p>别人的仓库里可能有 <code>.codex/skills/</code> 带着你没看过的指令，也可能有指向不知道什么服务的 MCP 配置。</p>
+<p><strong>改法</strong>：clone 之后先用 <code>read-only</code> 跑，看看 <code>.codex/</code>、<code>AGENTS.md</code> 和 MCP 配置里有什么，再决定放宽到哪一档。</p>
+<h2 id="44-一条实用的自检">4.4 一条实用的自检</h2>
+<p>每次会话结束前问自己三个问题：</p>
+<ol>
+<li><strong>这次有没有哪句话我上次也说过？</strong> → 写进 AGENTS.md。</li>
+<li><strong>这次有没有哪套流程我以后还会走一遍？</strong> → 做成 Skill。</li>
+<li><strong>这次有没有哪件事本来就不该让模型自己决定？</strong> → 写成 Hook，或者收紧沙箱。</li>
+</ol>
+<p>坚持一个月，你的 <code>AGENTS.md</code> 和 <code>.codex/</code> 会变成整个项目最有价值的资产之一。</p>
+<hr />
+<h1 id="第五篇实战案例库">第五篇：实战案例库</h1>
+<p>五个案例，从易到难。建议每个都真的跑一遍，光看是学不会的。</p>
+<h2 id="案例一三十分钟读懂一个陌生仓库">案例一：三十分钟读懂一个陌生仓库</h2>
+<p><strong>第一步：锁死权限，让它只能看</strong></p>
+<pre><code class="language-shell">cd the-unfamiliar-repo
+codex -c sandbox_mode=read-only
+</code></pre>
+<pre><code>我第一次看这个项目。请按顺序回答：
+1. 它是做什么的？
+2. 怎么跑起来？怎么跑测试？
+3. 目录结构里每个顶层目录的职责
+4. 主要的数据流：请求进来之后经过哪些层
+5. 有没有明显不寻常的地方（自定义框架、绕过标准做法的写法、注释里的警告）
+
+先不要改任何东西。
+</code></pre>
+<p>只读沙箱在这里不只是安全措施——它还消除了"它会不会偷偷改了什么"这个疑虑，让你能放心让它自由探索。</p>
+<p><strong>第二步：验证它的理解</strong></p>
+<p>不要直接信。挑一个结论去验证：</p>
+<pre><code>你说鉴权在 middleware/auth.py 里做。把那个文件的关键部分贴出来，
+指出具体是哪几行完成了鉴权。
+</code></pre>
+<p>贴不出来或者对不上，说明前面的结论是猜的。</p>
+<p><strong>第三步：固化成 AGENTS.md</strong></p>
+<pre><code>/init
+</code></pre>
+<p>然后补充它推不出来的部分：</p>
+<pre><code>在 AGENTS.md 里加一节&quot;已知坑&quot;，把你刚才发现的不寻常之处写进去。
+不要写从代码里一眼能看出来的东西。
+</code></pre>
+<p><strong>第四步：找一个小切口练手</strong></p>
+<pre><code>在这个项目里找一个小的、低风险的改进点：
+一个缺失的错误处理、一个没覆盖的边界情况、一处明显的重复代码。
+列出候选，说明每个的风险等级。
+</code></pre>
+<p>从最低风险的开始，走一遍完整的五步链路。</p>
+<h2 id="案例二给一个脚本加上生产级的健壮性">案例二：给一个脚本加上生产级的健壮性</h2>
+<p><strong>场景</strong>：一个"能跑但不健壮"的定时脚本——直接 <code>requests.get</code>，直接按下标取字段，没有超时、没有重试、没有错误处理。API 抖动一次，定时任务就红一次。</p>
+<p>这是最能体现编码代理价值的场景：<strong>改动小、边界多、容易漏。</strong></p>
+<pre><code>读一下 crawler.py。这个脚本每天由 CI 跑一次，
+目前任何网络抖动或 API 返回格式变化都会让它直接崩掉。
+
+给它加上生产级的健壮性：
+1. HTTP 请求加超时
+2. 失败重试，指数退避，最多 3 次
+3. 校验响应结构，缺字段时给出清晰的错误信息而不是 KeyError
+4. 结构化的日志输出，让 CI 日志里能看出发生了什么
+5. 失败时以非零退出码结束，这样 CI 才会标红
+
+约束：
+- 只用标准库和已有依赖，不要新增依赖
+- 保持现有的输出格式和文件名不变
+
+先给我方案，我确认后再动手。
+</code></pre>
+<p><strong>为什么这么写：</strong></p>
+<ul>
+<li><strong>说清楚运行环境</strong>（"每天由 CI 跑一次"）—— 这决定了错误处理策略是重试而不是弹窗。</li>
+<li><strong>逐条列出要求</strong> —— 比"让它更健壮"具体得多。</li>
+<li><strong>明确约束</strong> —— 没有"不加依赖"这条，它很可能给你引入一堆库。</li>
+<li><strong>先要方案</strong> —— 你能在写代码前就发现方向问题。</li>
+</ul>
+<p><strong>验收</strong>：</p>
+<pre><code>现在验证：
+1. 正常路径还能跑通吗？跑一次，贴输出。
+2. 把 URL 改成一个不存在的域名，确认重试逻辑生效、最终以非零码退出。
+   验证完把 URL 改回来。
+3. 确认输出文件的格式和之前完全一致。
+</code></pre>
+<p>第 2 条是关键。<strong>健壮性代码最容易出的问题就是"错误路径从来没被跑过"。</strong></p>
+<h2 id="案例三把-codex-接进-ci">案例三：把 Codex 接进 CI</h2>
+<p><strong>场景</strong>：让 Codex 在 CI 里自动跑代码审查或例行检查。</p>
+<p>核心是 <code>codex exec</code>——非交互执行，输出内联打印。</p>
+<pre><code class="language-shell">codex exec &quot;审查本次改动，列出正确性问题，每条给出 文件:行号&quot;
+</code></pre>
+<p>在 CI 里用的几个要点：</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>要点</th>
+<th>做法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>认证</td>
+<td>用 API key 或长期凭证，别指望交互式登录</td>
+</tr>
+<tr>
+<td>权限</td>
+<td>CI 环境本身就是隔离的，但仍建议显式指定 <code>sandbox_mode</code> 和 <code>approval_policy=never</code></td>
+</tr>
+<tr>
+<td>审批</td>
+<td>必须是 <code>never</code>——CI 里没人能回答审批请求，<code>on-request</code> 会让任务挂住</td>
+</tr>
+<tr>
+<td>MCP</td>
+<td>关键 MCP 服务器设 <code>required = true</code>，起不来就让任务失败，而不是静默降级</td>
+</tr>
+<tr>
+<td>日志</td>
+<td><code>codex exec</code> 默认 <code>RUST_LOG=error</code> 且内联输出，通常不用额外配</td>
+</tr>
+<tr>
+<td>配置隔离</td>
+<td>需要时用不加载用户 <code>config.toml</code> 的选项，避免 CI 受本地配置影响</td>
+</tr>
+</tbody>
+</table></div>
+<p>一个最小示例：</p>
+<pre><code class="language-yaml">name: Codex Review
+on:
+  pull_request:
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0          # review 需要能对比 base
+      - name: 安装 Codex
+        run: curl -fsSL https://chatgpt.com/codex/install.sh | sh
+      - name: 跑审查
+        env:
+          # 认证凭证放 secrets，不要写进仓库
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: |
+          codex exec \
+            -c approval_policy=never \
+            -c sandbox_mode=read-only \
+            &quot;审查本次 PR 相对 origin/main 的改动，列出正确性问题&quot;
+</code></pre>
+<p>⚠️ 认证方式和环境变量名请以 <code>codex login --help</code> 和官方认证文档为准——这一块随版本变化，本书不保证长期准确。</p>
+<p><strong>为什么用 <code>read-only</code></strong>：审查不需要写权限。给最小权限是 CI 里的基本纪律。</p>
+<h2 id="案例四用-profile-管理多套工作姿态">案例四：用 Profile 管理多套工作姿态</h2>
+<p><strong>场景</strong>：你在同一台机器上做不同性质的工作——改自己的项目、审别人的 PR、在一次性容器里跑批量任务。每种场景该给的权限完全不同。</p>
+<p>在 <code>~/.codex/config.toml</code> 里：</p>
+<pre><code class="language-toml"># 默认用最保守的
+profile = &quot;review&quot;
+
+[profiles.review]
+# 审代码：只读，不该改任何东西
+sandbox_mode = &quot;read-only&quot;
+approval_policy = &quot;untrusted&quot;
+
+[profiles.dev]
+# 日常开发：能改工作区，模型自己决定什么时候问
+sandbox_mode = &quot;workspace-write&quot;
+approval_policy = &quot;on-request&quot;
+
+[profiles.longtask]
+# 长任务：能改，少打断
+sandbox_mode = &quot;workspace-write&quot;
+approval_policy = &quot;never&quot;
+model_auto_compact_token_limit = 250000
+
+[profiles.container]
+# 一次性容器里：全放行
+sandbox_mode = &quot;danger-full-access&quot;
+approval_policy = &quot;never&quot;
+</code></pre>
+<p>用的时候：</p>
+<pre><code class="language-shell">codex -c profile=dev
+codex -c profile=longtask
+</code></pre>
+<p><strong>这个案例的价值在于把"我现在在做什么性质的事"变成一个显式选择</strong>，而不是每次靠临时改配置或者靠记性。默认值设成最保守的那个——忘记切换时，损失最小。</p>
+<p>验证生效：</p>
+<pre><code>/status
+/debug-config
+</code></pre>
+<h2 id="案例五写一个属于你的-skill">案例五：写一个属于你的 Skill</h2>
+<p><strong>场景</strong>：你发现自己第三次在粘同一段说明了。</p>
+<p><strong>从对话到 Skill 的最短路径：</strong></p>
+<pre><code>把我们刚才走的这套流程做成一个 Skill，放在项目的 .codex/skills/ 下。
+
+流程是：&lt;用两三句话复述刚才做了什么&gt;
+
+description 里要同时写清楚什么时候用、什么时候不要用。
+</code></pre>
+<p><strong>一个真实可用的例子：发版前检查</strong></p>
+<p><code>.codex/skills/preflight/SKILL.md</code>：</p>
+<pre><code class="language-markdown">---
+name: preflight
+description: 发版前的完整检查清单。Use when 用户准备合并到主分支、打 tag 或发布版本时。Do not use when 只是想跑一下测试，或者还在功能开发中途——那些场景直接跑对应命令更快。
+metadata:
+  short-description: 发版前检查
+---
+
+# 发版前检查
+
+依次执行并报告每一项的**真实结果**，任何一项失败就停下来告诉我，不要继续往下跑。
+
+1. 确认工作区干净（`git status --short` 为空）
+2. `pnpm lint` 通过
+3. `pnpm typecheck` 通过
+4. `pnpm test` 通过——贴出真实输出，不要只说&quot;通过了&quot;
+5. 检查相对主分支的 diff 里没有：调试用的 console.log、被注释掉的代码块、
+   TODO/FIXME 标记、硬编码的 URL 或密钥
+6. 如果 diff 里改了公开 API，确认 README 或文档也同步更新了
+
+全部通过后，给我一份适合放进 release notes 的改动摘要。
+
+## 注意
+
+- 只报告，不要自己去修。发现问题交给我决定怎么处理。
+- 第 5 项用 `git diff` 检查，不要凭印象。
+</code></pre>
+<p>这个 Skill 用到了本书讲过的几条原则：</p>
+<ul>
+<li><strong><code>description</code> 同时写了 use when 和 do not use when</strong> —— 触发准确度的关键</li>
+<li><strong>"贴出真实输出"</strong> —— 防止模型口头声称通过</li>
+<li><strong>"只报告，不要自己去修"</strong> —— 明确划定范围，符合官方"保住用户意图和范围"的原则</li>
+<li><strong>"用 <code>git diff</code> 检查，不要凭印象"</strong> —— 把容易出错的一步固定成确定性操作</li>
+</ul>
+<p><strong>写完之后验证</strong>：</p>
+<pre><code>/skills
+</code></pre>
+<p>确认它出现在列表里，然后实际跑一次，看它是不是真的按步骤走、真的贴了输出。</p>
+<hr />
+<h1 id="附录">附录</h1>
+<h2 id="附录-a速查表">附录 A：速查表</h2>
+<h3 id="沙箱模式">沙箱模式</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>值</th>
+<th>能做什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>read-only</code></td>
+<td>只读（<strong>默认</strong>）</td>
+</tr>
+<tr>
+<td><code>workspace-write</code></td>
+<td>可改工作区文件</td>
+</tr>
+<tr>
+<td><code>danger-full-access</code></td>
+<td>不设限，<strong>只在容器 / 虚拟机里用</strong></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="审批策略">审批策略</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>值</th>
+<th>什么时候问你</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>untrusted</code></td>
+<td>都要审批，除非 execpolicy 显式放行</td>
+</tr>
+<tr>
+<td><code>on-request</code></td>
+<td>模型自己决定（<strong>默认</strong>）</td>
+</tr>
+<tr>
+<td><code>granular</code></td>
+<td>逐类开关，见下</td>
+</tr>
+<tr>
+<td><code>never</code></td>
+<td>从不问，失败直接回给模型</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>granular</code> 的五个开关：<code>sandbox_approval</code>、<code>rules</code>、<code>skill_approval</code>、<code>request_permissions</code>、<code>mcp_elicitations</code>。<code>true</code> = 呈现给你，<code>false</code> = <strong>自动拒绝</strong>。</p>
+<h3 id="推理投入档位">推理投入档位</h3>
+<pre><code>none · minimal · low · medium（默认）· high · xhigh · max · ultra · persistent
+</code></pre>
+<h3 id="常用配置项_1">常用配置项</h3>
+<pre><code class="language-toml">model = &quot;...&quot;
+review_model = &quot;...&quot;
+model_context_window = 400000
+model_auto_compact_token_limit = 300000
+
+sandbox_mode = &quot;workspace-write&quot;
+approval_policy = &quot;on-request&quot;
+default_permissions = &quot;:read-only&quot;
+
+project_doc_max_bytes = 32768                    # 默认 32 KB
+project_doc_fallback_filenames = [&quot;CLAUDE.md&quot;]   # 默认空
+project_root_markers = [&quot;.git&quot;]                  # 默认 .git
+
+tool_output_token_limit = 20000
+background_terminal_max_timeout = 300000         # 默认 5 分钟
+allow_login_shell = true
+cli_auth_credentials_store = &quot;auto&quot;              # file | keyring | auto
+mcp_oauth_credentials_store = &quot;auto&quot;
+mcp_optional_startup_grace_ms = 1000
+
+profile = &quot;dev&quot;
+[profiles.dev]
+sandbox_mode = &quot;workspace-write&quot;
+
+[mcp_servers.example]
+enabled = true
+required = false
+startup_timeout_sec = 10
+enabled_tools = [&quot;search&quot;, &quot;fetch&quot;]
+</code></pre>
+<h3 id="文件位置">文件位置</h3>
+<pre><code>~/.codex/config.toml              主配置
+~/.codex/&lt;name&gt;.config.toml       具名 profile（profile-v2）
+~/.codex/history.jsonl            会话历史
+requirements.toml                 企业硬性约束（优先级最高）
+
+./AGENTS.md                       项目指令（入库）
+./AGENTS.override.md              本地覆盖（gitignore）
+.codex/skills/&lt;name&gt;/SKILL.md     项目技能
+</code></pre>
+<h3 id="该用哪个机制">该用哪个机制</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>症状</th>
+<th>用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"它又忘了我们不用 X"</td>
+<td>AGENTS.md</td>
+</tr>
+<tr>
+<td>"这套流程我每周走三次"</td>
+<td>Skill</td>
+</tr>
+<tr>
+<td>"这件事必须每次都做"</td>
+<td>Hook</td>
+</tr>
+<tr>
+<td>"它不该能碰到这个目录"</td>
+<td>沙箱 / execpolicy</td>
+</tr>
+<tr>
+<td>"别老打断我" / "别自作主张"</td>
+<td>审批策略</td>
+</tr>
+<tr>
+<td>"我要让它查数据库 / Jira"</td>
+<td>MCP</td>
+</tr>
+<tr>
+<td>"不同场景要不同权限"</td>
+<td>Profile</td>
+</tr>
+<tr>
+<td>"全组都要用这套配置"</td>
+<td>Plugin / requirements.toml</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="skill-前置元数据">Skill 前置元数据</h3>
+<pre><code class="language-yaml">---
+name: my-skill
+description: 做什么。Use when &lt;触发场景&gt;。Do not use when &lt;不该触发的场景&gt;。
+metadata:
+  short-description: 列表里显示的短描述
+---
+</code></pre>
+<h2 id="附录-b从-claude-code-迁过来">附录 B：从 Claude Code 迁过来</h2>
+<p>第一条该敲的命令：</p>
+<pre><code>/import
+</code></pre>
+<p>官方描述："import setup, this project, and recent chats from Claude Code"。</p>
+<p>手动对照的话：</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>你原来做的</th>
+<th>在 Codex 里</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>写 <code>CLAUDE.md</code></td>
+<td>写 <code>AGENTS.md</code>；或配 <code>project_doc_fallback_filenames = ["CLAUDE.md"]</code> 让它继续读旧文件</td>
+</tr>
+<tr>
+<td><code>CLAUDE.local.md</code></td>
+<td><code>AGENTS.override.md</code></td>
+</tr>
+<tr>
+<td><code>settings.json</code> 里配权限</td>
+<td><code>config.toml</code> 里配 <code>sandbox_mode</code> + <code>approval_policy</code>（<strong>两个维度</strong>，不是一个）</td>
+</tr>
+<tr>
+<td><code>Shift+Tab</code> 切权限模式</td>
+<td><code>/permissions</code></td>
+</tr>
+<tr>
+<td><code>claude -p "..."</code></td>
+<td><code>codex exec "..."</code></td>
+</tr>
+<tr>
+<td><code>/code-review</code></td>
+<td><code>/review</code> 或 <code>codex review</code></td>
+</tr>
+<tr>
+<td><code>.claude/skills/</code></td>
+<td><code>.codex/skills/</code></td>
+</tr>
+<tr>
+<td><code>.mcp.json</code></td>
+<td><code>config.toml</code> 的 <code>[mcp_servers]</code></td>
+</tr>
+<tr>
+<td><code>/context</code></td>
+<td><code>/status</code></td>
+</tr>
+<tr>
+<td><code>/doctor</code></td>
+<td><code>codex doctor</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>最大的心智差异是权限模型</strong>：Claude Code 是一个维度（权限模式），Codex 是两个正交维度（沙箱 × 审批）。习惯了前者的人容易只调审批策略而忘了沙箱还卡着，或者反过来。配完用 <code>/status</code> 确认两边都对。</p>
+<h2 id="附录-c常见问题">附录 C：常见问题</h2>
+<p><strong>Q：AGENTS.md 写了但它不遵守。</strong></p>
+<p>AGENTS.md 是作为上下文注入的，不是强制配置，没有严格遵守的保证，指令越模糊越容易被忽略。排查顺序：</p>
+<ol>
+<li><code>/status</code> 看当前会话配置。</li>
+<li>确认文件位置在发现路径上——从项目根（默认由 <code>.git</code> 标记）到当前工作目录之间。<strong>不在这条路径上的 AGENTS.md 不会被加载。</strong></li>
+<li>确认没超 <code>project_doc_max_bytes</code>（默认 32 KB）。</li>
+<li>把指令写得更具体（"用 2 空格缩进" 优于 "格式化好"）。</li>
+<li>找冲突指令——多层 AGENTS.md 说了相反的话，模型可能随机挑一条。</li>
+<li>如果这件事<strong>必须</strong>在某个时刻发生，改成 Hook。AGENTS.md 管不了这个。</li>
+</ol>
+<p><strong>Q：我的 AGENTS.md 在子目录里，没被读到。</strong></p>
+<p>发现规则是"从项目根<strong>向下</strong>到当前工作目录"。你在仓库根启动 Codex，<code>packages/web/AGENTS.md</code> 不会被加载；你 <code>cd packages/web</code> 再启动，根和子目录两份都会加载。用 <code>/cd</code> 也能在会话中切换。</p>
+<p><strong>Q：它总在问我要不要执行命令，很烦。</strong></p>
+<p>调 <code>approval_policy</code>。<code>on-request</code> → <code>never</code> 是最直接的办法。但先想清楚：你是想少被问（调审批），还是想让它能做更多事（调沙箱）？这是两件事。</p>
+<p><strong>Q：它说没权限做某事，但我已经设了 <code>approval_policy = "never"</code>。</strong></p>
+<p><code>never</code> 只是"不问你"，不是"给权限"。它仍然被沙箱卡着。要放开能力，改 <code>sandbox_mode</code>。这是两个维度最常见的混淆点。</p>
+<p><strong>Q：怎么让沙箱能读工作区外的目录？</strong></p>
+<pre><code>/sandbox-add-read-dir /absolute/path
+</code></pre>
+<p><strong>Q：MCP 服务器起不来 / 工具太多。</strong></p>
+<ul>
+<li>起不来：<code>/mcp verbose</code> 看详情；调大 <code>startup_timeout_sec</code>；关键服务器设 <code>required = true</code> 让问题暴露出来而不是静默降级。</li>
+<li>工具太多：用 <code>enabled_tools</code> 白名单只开你要的。</li>
+</ul>
+<p><strong>Q：某个斜杠命令我这里没有。</strong></p>
+<p>部分命令受功能开关控制（<code>/plan</code>、<code>/apps</code>、<code>/plugins</code>、<code>/usage</code>、<code>/goal</code>、<code>/personality</code> 等）。用 <code>/experimental</code> 或 <code>codex features</code> 查。也可能是版本太老，<code>codex update</code>。</p>
+<p><strong>Q：会话历史存在哪？能关吗？</strong></p>
+<p><code>~/.codex/history.jsonl</code>，由 <code>history</code> 配置项控制写不写、写什么。</p>
+<p><strong>Q：在别人的仓库里用 Codex 安全吗？</strong></p>
+<p>先用 <code>read-only</code> 跑，看清楚这几处再决定放宽：</p>
+<ul>
+<li><code>AGENTS.md</code> 里写了什么指令</li>
+<li><code>.codex/skills/</code> 里有哪些技能</li>
+<li>MCP 配置指向哪些服务</li>
+</ul>
+<p><strong>Q：Skill 触发不了 / 触发太频繁。</strong></p>
+<p><code>description</code> 写得不够。把「Use when」和「Do not use when」都写清楚——只写前者，技能会在不该触发的场合被拉进来。</p>
+<p><strong>Q：配置改了没生效。</strong></p>
+<pre><code>/debug-config
+</code></pre>
+<p>它会显示配置层级和各项来源。注意 <code>requirements.toml</code> 的优先级高于用户和项目配置——企业环境里配置被覆盖是常见原因。</p>
+<hr />
+<h2 id="结语">结语</h2>
+<p>Codex 和同类工具最大的差别，是它把<strong>"能做什么"</strong>和<strong>"什么时候问你"</strong>拆成了两个独立的旋钮。这个设计一开始会让人觉得多余，用久了会发现它恰好对应了真实工作里的两种不同焦虑：怕它闯祸，和嫌它啰嗦。这两件事本来就该分开调。</p>
+<p>本书讲的所有机制，最终都指向同一件事：<strong>把你脑子里的项目知识，变成机器可读的形式，留在仓库里。</strong></p>
+<p>AGENTS.md 是你的项目常识，Skill 是你的操作手册，Hook 是你的红线，沙箱是你的物理边界，MCP 是你的外部接口。它们加起来，本质上是一份<strong>给 AI 协作者的入职文档</strong>——而它恰好对人类新同事也一样有用。</p>
+<p>从今天开始，每次会话结束前问自己一遍第 4.4 节的三个问题。一个月之后回头看，你会发现改变的不只是 AI 的输出质量，还有你自己对项目的理解深度。</p>
+<hr />
+<p><strong>关于本书的事实来源</strong>：命令列表、配置字段、枚举值、AGENTS.md 发现规则、斜杠命令及其描述，均取自 <a href="https://github.com/openai/codex">openai/codex</a> 仓库 2026-09-03 的源码实现。云端（Codex Cloud / Web）部分覆盖较浅，因为写作时官方文档站不可达。涉及模型名称、价格、账号能力时，请以官方文档和你账号实际显示为准。</p>
+<p><strong>License</strong>：本项目采用 MIT License 开源。</p>
+<p><strong>贡献</strong>：欢迎提 issue 和 PR 补充内容、纠正错误。Codex 更新很快，任何一处过时的描述都值得被指出来。</p>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>本站由 <a href="https://github.com/FuzzyLogic112/codex-blue-book/blob/main/Codex%E8%93%9D%E7%9A%AE%E4%B9%A6.md" target="_blank" rel="noopener">Codex蓝皮书.md</a>
+    经 <code>tools/build_site.py</code> 生成，部署在 GitHub Pages。内容为非官方整理，请以
+    <a href="https://developers.openai.com/codex" target="_blank" rel="noopener">Codex 官方文档</a> 为准。</p>
+  </footer>
+
+  <button class="back-top" data-back-top type="button" aria-label="回到顶部">↑</button>
+</body>
+</html>
