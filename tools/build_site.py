@@ -138,7 +138,7 @@ def build_page(body: str, toc_html: str) -> str:
   <main id="top">
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <p class="eyebrow">非官方开源指南 · 持续更新版</p>
+        <p class="eyebrow">非官方开源指南 · v0.1.0 快照版（2026-09-03）</p>
         <h1 id="hero-title">Codex 蓝皮书</h1>
         <p class="hero-lede">从安装、配置、核心能力到实战案例，系统梳理 Codex CLI、AGENTS.md、沙箱与审批、Skills、MCP、云端任务与自动化的完整用法。</p>
         <div class="hero-actions">
