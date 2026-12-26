@@ -45,7 +45,7 @@
 * { box-sizing: border-box; }
 
 html {
-  scroll-behavior: smooth;
+  scroll-behavior: auto;
   scroll-padding-top: calc(var(--topbar-h) + 20px);
 }
 
@@ -465,4 +465,8 @@ a { color: inherit; }
 
   /* 窄屏上表格被挤成一列一个字，宁可横向滚一点 */
   .book-content table { min-width: 560px; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
 }

@@ -87,10 +87,15 @@
     syncTocOpen();
     onScroll();
   });
-  if (tocPanel) tocPanel.addEventListener('toggle', syncActive);
+  if (tocPanel) {
+    tocPanel.addEventListener('toggle', syncActive);
+    document.querySelectorAll('a[href="#toc"]').forEach((link) => {
+      link.addEventListener('click', () => { tocPanel.open = true; });
+    });
+  }
 
   if (backTop) {
-    backTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+    backTop.addEventListener('click', () => window.scrollTo({ top: 0 }));
   }
 
   syncTocOpen();
